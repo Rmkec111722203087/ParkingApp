@@ -3,6 +3,8 @@ import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator, Modal } fr
 import { CameraView, useCameraPermissions } from "expo-camera";
 import { useRouter, useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+// IMPORT THE NEW LOGIC
+import { getAssignedSlot } from './utils/parkingLogic';
 
 export default function ScanEntryScreen() {
   const [permission, requestPermission] = useCameraPermissions();
@@ -25,14 +27,18 @@ export default function ScanEntryScreen() {
     if (scanned) return;
     setScanned(true);
     setScannedData(data);
-    setModalVisible(true); // Open Custom Dialog
+    setModalVisible(true);
   };
 
   const confirmEntry = () => {
     setModalVisible(false);
+    
+    // CALL THE INTELLIGENT ALGORITHM HERE
+    const smartSlot = getAssignedSlot(); 
+
     router.replace({
       pathname: '/allocation',
-      params: { slotId: "A-102" } 
+      params: { slotId: smartSlot } // Pass the calculated slot
     });
   };
 
